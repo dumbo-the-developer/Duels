@@ -352,6 +352,12 @@ public class QueueManager implements Loadable, DQueueManager, Listener {
         return queues.stream().filter(queue -> Objects.equals(kit, queue.getKit()) && queue.getBet() == bet).findFirst().orElse(null);
     }
 
+    // every queue with this kit and bet, since nothing stops two of them sharing both
+    @NotNull
+    public List<Queue> getAll(@Nullable final Kit kit, final int bet) {
+        return queues.stream().filter(queue -> Objects.equals(kit, queue.getKit()) && queue.getBet() == bet).collect(Collectors.toList());
+    }
+
     @Nullable
     @Override
     public Queue get(@NotNull final Player player) {
