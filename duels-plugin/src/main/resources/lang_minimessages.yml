@@ -1,5 +1,5 @@
 # DO NOT EDIT THIS VALUE!
-config-version: 14
+config-version: 15
 
 # Define placeholders usable in any message below.
 # Example: Adding 'PREFIX: "[Cool]"' below and then putting '{PREFIX}' in a message will display '[Cool]' when the message is sent in game.
@@ -143,6 +143,7 @@ ERROR:
   queue:
     not-found: '{PREFIX} <red>No queue exists with kit %kit% and bet $%bet_amount%.'
     not-found-name: '{PREFIX} <red>No queue exists with the name ''%name%''.'
+    multiple-found: '{PREFIX} <red>More than one queue has kit %kit% and bet $%bet_amount% (<white>%names%<red>), so delete it by name with /duels deletequeue <name>'
     already-exists: '{PREFIX} <red>A queue with kit ''%kit%'' and bet $%bet_amount% already exists.'
     already-in: '{PREFIX} <red>You are already in a queue!'
     not-in-queue: '{PREFIX} <red>You are not in a queue.'
@@ -338,7 +339,7 @@ COMMAND:
       queue:
         - '{HALF_LINE} <white>Queue Sign Commands {HALF_LINE}'
         - '<white>/%command% createqueue [bet] [-|kit] <yellow>- <gray>Creates a queue with bet and kit.'
-        - '<white>/%command% deletequeue <yellow>- <gray>Deletes the queue with bet and kit.'
+        - '<white>/%command% deletequeue [name] <yellow>- <gray>Deletes a queue by name, or by bet and kit.'
         - '<white>/%command% queueoptions [name] [rated|maxdifference] [value] <yellow>- <gray>Sets whether a queue is rated or its max rating difference.'
         - '<white>/%command% list <yellow>- <gray>Displays a list of available queues.'
         - '{HALF_LINE} <white>Queue Sign Commands {HALF_LINE}'
